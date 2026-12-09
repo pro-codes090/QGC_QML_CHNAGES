@@ -9,6 +9,7 @@
 #include "QmlUnitsConversion.h"
 #include "qgc_version.h"
 
+class FlightHealth;
 class ADSBVehicleManager;
 class FactGroup;
 class LinkManager;
@@ -37,6 +38,7 @@ Q_MOC_INCLUDE("QGCPalette.h")
 Q_MOC_INCLUDE("PositionManager.h")
 Q_MOC_INCLUDE("SettingsManager.h")
 Q_MOC_INCLUDE("VideoManager.h")
+Q_MOC_INCLUDE("FlightHealth.h")
 
 class QGroundControlQmlGlobal : public QObject
 {
@@ -60,6 +62,7 @@ public:
     };
     Q_ENUM(AltitudeFrame)
 
+    Q_PROPERTY(FlightHealth*      flightHealth          READ    flightHealth          CONSTANT)
     Q_PROPERTY(QString              appName                 READ    appName                 CONSTANT)
     Q_PROPERTY(LinkManager*         linkManager             READ    linkManager             CONSTANT)
     Q_PROPERTY(MultiVehicleManager* multiVehicleManager     READ    multiVehicleManager     CONSTANT)
@@ -151,7 +154,8 @@ public:
     Q_INVOKABLE static void copyToClipboard(const QString& text);
 
     // Property accessors
-
+    FlightHealth* flightHealth() { return _flightHealth; }
+    
     static QString appName();
     LinkManager*            linkManager         ()  { return _linkManager; }
     MultiVehicleManager*    multiVehicleManager ()  { return _multiVehicleManager; }
@@ -221,6 +225,7 @@ private:
     SettingsManager*        _settingsManager        = nullptr;
     QGCCorePlugin*          _corePlugin             = nullptr;
     QGCPalette*             _globalPalette          = nullptr;
+    FlightHealth*           _flightHealth          = nullptr;
 #ifndef QGC_NO_SERIAL_LINK
     FactGroup*              _gpsRtkFactGroup        = nullptr;
 #endif

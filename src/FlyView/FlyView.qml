@@ -184,4 +184,15 @@ Item {
         guidedValueSlider:  _guidedValueSlider
         visible:            !QGroundControl.videoManager.fullScreen
     }
+
+    Text {
+        id:                 _flightHealthTest
+        anchors.top:        toolbar.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.topMargin:  8
+        color:              "white"
+        font.pixelSize:     20
+        text:               "SATS: " + QGroundControl.flightHealth.satCount
+        z:                  QGroundControl.zOrderWidgets
+    }
 }
