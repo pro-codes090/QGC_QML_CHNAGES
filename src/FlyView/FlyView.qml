@@ -195,4 +195,13 @@ Item {
         text:               "BAT " + QGroundControl.flightHealth.batteryPercent + "%  GPS " + QGroundControl.flightHealth.gpsSats + "  LINK " + (QGroundControl.flightHealth.linkOk ? "OK" : "LOST") + "  |  " + QGroundControl.flightHealth.alert
         z:                  QGroundControl.zOrderWidgets
     }
+
+
+        FlightHealthStrip {
+        id:                 flightHealthStrip
+        anchors.top:        toolbar.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.topMargin:  8
+        z:                  QGroundControl.zOrderWidgets
+    }
 }

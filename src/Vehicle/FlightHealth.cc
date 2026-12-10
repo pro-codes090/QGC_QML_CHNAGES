@@ -28,6 +28,16 @@ FlightHealth::FlightHealth(QObject *parent)
 
 FlightHealth::~FlightHealth() = default;
 
+QString FlightHealth::_colorForState(HealthState state)
+{
+    switch (state) {
+    case HealthCritical: return QStringLiteral("#F44336");   // red
+    case HealthWarning:  return QStringLiteral("#FFB300");   // amber
+    case HealthOk:       return QStringLiteral("#4CAF50");   // green
+    }
+    return QStringLiteral("#4CAF50");
+}
+
 void FlightHealth::_setActiveVehicle(Vehicle *vehicle)
 {
     if (_vehicle == vehicle) {

@@ -1,0 +1,8 @@
+c413e69 Add FlightHealth probe: live GPS sat count exposed to QML and shown in Fly View
+ src/FlyView/FlyView.qml                    | 11 +++++++
+ src/QmlControls/QGroundControlQmlGlobal.cc |  3 ++
+ src/QmlControls/QGroundControlQmlGlobal.h  |  7 +++-
+ src/Vehicle/CMakeLists.txt                 |  4 +++
+ src/Vehicle/FlightHealth.cc                | 53 ++++++++++++++++++++++++++++++
+ src/Vehicle/FlightHealth.h                 | 35 ++++++++++++++++++++
+ 6 files changed, 112 insertions(+), 1 deletion(-)

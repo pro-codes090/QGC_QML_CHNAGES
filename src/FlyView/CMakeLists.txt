@@ -70,6 +70,7 @@ qt_add_qml_module(FlyViewModule
         VehicleWarnings.qml
         VirtualJoystick.qml
         VTOLChecklist.qml
+        FlightHealthStrip.qml
     NO_PLUGIN
 )
 

@@ -16,14 +16,6 @@ class FlightHealth : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("")
 
-    Q_PROPERTY(int         batteryPercent READ batteryPercent NOTIFY batteryPercentChanged)
-    Q_PROPERTY(int         gpsSats        READ gpsSats        NOTIFY gpsSatsChanged)
-    Q_PROPERTY(bool        linkOk         READ linkOk         NOTIFY linkOkChanged)
-    Q_PROPERTY(HealthState batteryState   READ batteryState   NOTIFY batteryStateChanged)
-    Q_PROPERTY(HealthState gpsState       READ gpsState       NOTIFY gpsStateChanged)
-    Q_PROPERTY(HealthState linkState      READ linkState      NOTIFY linkStateChanged)
-    Q_PROPERTY(HealthState overall        READ overall        NOTIFY overallChanged)
-    Q_PROPERTY(QString     alert          READ alert          NOTIFY alertChanged)
 
 public:
     enum HealthState {
@@ -44,6 +36,20 @@ public:
     HealthState linkState()      const { return _linkState; }
     HealthState overall()        const { return _overall; }
     QString     alert()          const { return _alert; }
+    Q_PROPERTY(int         batteryPercent READ batteryPercent NOTIFY batteryPercentChanged)
+    Q_PROPERTY(int         gpsSats        READ gpsSats        NOTIFY gpsSatsChanged)
+    Q_PROPERTY(bool        linkOk         READ linkOk         NOTIFY linkOkChanged)
+    Q_PROPERTY(HealthState batteryState   READ batteryState   NOTIFY batteryStateChanged)
+    Q_PROPERTY(HealthState gpsState       READ gpsState       NOTIFY gpsStateChanged)
+    Q_PROPERTY(HealthState linkState      READ linkState      NOTIFY linkStateChanged)
+    Q_PROPERTY(HealthState overall        READ overall        NOTIFY overallChanged)
+    Q_PROPERTY(QString     alert          READ alert          NOTIFY alertChanged)
+    QString     batteryColor()  const { return _colorForState(_batteryState); }
+    QString     gpsColor()      const { return _colorForState(_gpsState); }
+    QString     linkColor()     const { return _colorForState(_linkState); }
+    QString     overallColor()  const { return _colorForState(_overall); }
+
+    static QString _colorForState(HealthState state);
 
 signals:
     void batteryPercentChanged();
