@@ -1,11 +1,14 @@
 #pragma once
 
 #include <QtCore/QObject>
+#include <QtCore/QString>
 #include <QtCore/QVariant>
 #include <QtQmlIntegration/QtQmlIntegration>
 
 class Fact;
+class QmlObjectListModel;
 class Vehicle;
+class VehicleLinkManager;
 
 class FlightHealth : public QObject
 {
@@ -13,23 +16,65 @@ class FlightHealth : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("")
 
-    Q_PROPERTY(int satCount READ satCount NOTIFY satCountChanged)
+    Q_PROPERTY(int         batteryPercent READ batteryPercent NOTIFY batteryPercentChanged)
+    Q_PROPERTY(int         gpsSats        READ gpsSats        NOTIFY gpsSatsChanged)
+    Q_PROPERTY(bool        linkOk         READ linkOk         NOTIFY linkOkChanged)
+    Q_PROPERTY(HealthState batteryState   READ batteryState   NOTIFY batteryStateChanged)
+    Q_PROPERTY(HealthState gpsState       READ gpsState       NOTIFY gpsStateChanged)
+    Q_PROPERTY(HealthState linkState      READ linkState      NOTIFY linkStateChanged)
+    Q_PROPERTY(HealthState overall        READ overall        NOTIFY overallChanged)
+    Q_PROPERTY(QString     alert          READ alert          NOTIFY alertChanged)
 
 public:
+    enum HealthState {
+        HealthOk,
+        HealthWarning,
+        HealthCritical
+    };
+    Q_ENUM(HealthState)
+
     explicit FlightHealth(QObject *parent = nullptr);
     ~FlightHealth() override;
 
-    int satCount() const { return _satCount; }
+    int         batteryPercent() const { return _batteryPercent; }
+    int         gpsSats()        const { return _gpsSats; }
+    bool        linkOk()         const { return _linkOk; }
+    HealthState batteryState()   const { return _batteryState; }
+    HealthState gpsState()       const { return _gpsState; }
+    HealthState linkState()      const { return _linkState; }
+    HealthState overall()        const { return _overall; }
+    QString     alert()          const { return _alert; }
 
 signals:
-    void satCountChanged();
+    void batteryPercentChanged();
+    void gpsSatsChanged();
+    void linkOkChanged();
+    void batteryStateChanged();
+    void gpsStateChanged();
+    void linkStateChanged();
+    void overallChanged();
+    void alertChanged();
 
 private slots:
     void _setActiveVehicle(Vehicle *vehicle);
+    void _batteryPercentChanged(const QVariant &value);
     void _gpsCountChanged(const QVariant &value);
+    void _communicationLostChanged(bool lost);
 
 private:
-    Vehicle *_vehicle      = nullptr;
-    Fact    *_gpsCountFact = nullptr;
-    int      _satCount     = 0;
+    void _recompute();
+
+    Vehicle            *_vehicle    = nullptr;
+    VehicleLinkManager *_linkManager = nullptr;
+    Fact               *_batteryPercentFact = nullptr;
+    Fact               *_gpsCountFact = nullptr;
+
+    int         _batteryPercent = 0;
+    int         _gpsSats        = 0;
+    bool        _linkOk         = true;
+    HealthState _batteryState   = HealthOk;
+    HealthState _gpsState       = HealthOk;
+    HealthState _linkState      = HealthOk;
+    HealthState _overall        = HealthOk;
+    QString     _alert;
 };

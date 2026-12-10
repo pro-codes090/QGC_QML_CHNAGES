@@ -185,14 +185,14 @@ Item {
         visible:            !QGroundControl.videoManager.fullScreen
     }
 
-    Text {
+         Text {
         id:                 _flightHealthTest
         anchors.top:        toolbar.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.topMargin:  8
         color:              "white"
         font.pixelSize:     20
-        text:               "SATS: " + QGroundControl.flightHealth.satCount
+        text:               "BAT " + QGroundControl.flightHealth.batteryPercent + "%  GPS " + QGroundControl.flightHealth.gpsSats + "  LINK " + (QGroundControl.flightHealth.linkOk ? "OK" : "LOST") + "  |  " + QGroundControl.flightHealth.alert
         z:                  QGroundControl.zOrderWidgets
     }
 }
